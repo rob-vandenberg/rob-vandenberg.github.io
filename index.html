@@ -23,10 +23,10 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:
 .stack .front{left:0;bottom:0;z-index:2}
 .card:hover .back{z-index:3;transform:rotate(0) scale(1.03)}
 .card:hover .front{transform:rotate(-1.5deg)}
-.light-on-top .back{z-index:3}
-.light-on-top .front{z-index:2}
-.card:hover .light-on-top .back{z-index:1}
-.card:hover .light-on-top .front{z-index:3}
+.back-on-top .back{z-index:3}
+.back-on-top .front{z-index:2}
+.card:hover .back-on-top .back{z-index:1}
+.card:hover .back-on-top .front{z-index:3}
 .single{display:flex;justify-content:center} .single .front{position:static;max-height:240px}
 .placeholder{display:flex;align-items:center;justify-content:center;border-radius:14px;background:radial-gradient(circle at 50% 40%,#ffffff14,transparent 70%)}
 .placeholder img{position:static;width:150px;max-height:150px;box-shadow:none;filter:drop-shadow(0 14px 24px #000a)}
@@ -53,7 +53,7 @@ footer{color:var(--dim);text-align:center;padding:0 0 50px;font-size:13px}
 </header>
 <main>
 <article class="card lang-py">
-  <div class="stack light-on-top"><img class="back" src="showcase/chrono-mail-light.png" alt="Chrono Mail, light"><img class="front" src="showcase/chrono-mail-dark.png" alt="Chrono Mail, dark"></div>
+  <div class="stack back-on-top"><img class="back" src="showcase/chrono-mail-light.png" alt="Chrono Mail, light"><img class="front" src="showcase/chrono-mail-dark.png" alt="Chrono Mail, dark"></div>
   <div class="head"><img class="icon" src="showcase/chrono-mail-icon.svg" alt=""><div><h2>Chrono Mail</h2><p>Mail, calendar, tasks and contacts in one fast, encrypted desktop client.</p></div></div>
   <div class="badges"><span class="b lang">Python</span><span class="b">Linux · Windows</span><span class="b">v5.1.676</span><a href="https://github.com/rob-vandenberg/chrono-mail">GitHub</a></div>
 </article>
@@ -83,7 +83,7 @@ footer{color:var(--dim);text-align:center;padding:0 0 50px;font-size:13px}
   <div class="badges"><span class="b lang">C++</span><span class="b">Linux · Windows</span><span class="b">v1.4.128</span><a href="https://github.com/rob-vandenberg/chrono-ip-scanner">GitHub</a></div>
 </article>
 <article class="card lang-cpp">
-  <div class="stack"><img class="back" src="showcase/chrono-vault-light.png" alt="Chrono Vault, light"><img class="front" src="showcase/chrono-vault-dark.png" alt="Chrono Vault, dark"></div>
+  <div class="stack back-on-top"><img class="back" src="showcase/chrono-vault-dark.png" alt="Chrono Vault, dark"><img class="front" src="showcase/chrono-vault-light.png" alt="Chrono Vault, light"></div>
   <div class="head"><img class="icon" src="showcase/chrono-vault-icon.svg" alt=""><div><h2>Chrono Vault</h2><p>Your passwords, encrypted and synced, with a health check for every login.</p></div></div>
   <div class="badges"><span class="b lang">C++</span><span class="b">Linux · Windows</span><span class="b">v1.2.147</span><a href="https://github.com/rob-vandenberg/chrono-vault">GitHub</a></div>
 </article>
