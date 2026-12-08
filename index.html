@@ -35,6 +35,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:
 .head{display:flex;gap:14px;align-items:flex-start}
 .icon{width:52px;height:52px;flex:none} .letter{font-size:26px}
 h2{margin:2px 0 4px;font-size:22px} .head p{margin:0;color:var(--dim);line-height:1.45}
+.head p.credit{font-size:11.5px;margin-top:6px;opacity:.75} .credit a{color:inherit}
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .b,.badges a{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#ffffff10;color:var(--dim);text-decoration:none;border:1px solid #ffffff14}
 .badges a{color:var(--text)} .badges a:hover{background:#ffffff22}
@@ -64,7 +65,7 @@ footer{color:var(--dim);text-align:center;padding:0 0 50px;font-size:13px}
 </article>
 <article class="card lang-cpp">
   <div class="stack"><img class="back" src="showcase/chrono-viewer-light.png" alt="Chrono Viewer, light"><img class="front" src="showcase/chrono-viewer-dark.png" alt="Chrono Viewer, dark"></div>
-  <div class="head"><img class="icon" src="showcase/chrono-viewer-icon.svg" alt=""><div><h2>Chrono Viewer</h2><p>A picture viewer that opens instantly and gets out of the way.</p></div></div>
+  <div class="head"><img class="icon" src="showcase/chrono-viewer-icon.svg" alt=""><div><h2>Chrono Viewer</h2><p>A picture viewer that opens instantly and gets out of the way.</p><p class="credit">Film in the screenshot: <a href="https://studio.blender.org/projects/big-buck-bunny/">Big Buck Bunny</a> © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p></div></div>
   <div class="badges"><span class="b lang">C++</span><span class="b">Linux · Windows</span><span class="b">v1.2.71</span><a href="https://github.com/rob-vandenberg/chrono-viewer">GitHub</a></div>
 </article>
 <article class="card lang-cpp">
