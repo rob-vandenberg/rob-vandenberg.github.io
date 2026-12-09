@@ -1,119 +1,311 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Chrono collection</title>
+<title>The Chrono collection: the tools you'd miss on Linux</title>
+<meta name="description" content="Ten free desktop apps for Linux, many for Windows too: mail, passwords, pictures, files and networks, built from scratch by Rob Vandenberg.">
 <style>
-:root{--bg:#0f1217;--card:#181c23;--text:#e9edf3;--dim:#9aa4b2;--py:#f2c14e;--cpp:#5aa9ff;}
+:root{--bg:#0c0f14;--line:#ffffff14;--text:#eef1f6;--dim:#9ba5b4;--py:#f2c14e;--cpp:#5aa9ff;--grad:linear-gradient(90deg,#5aa9ff,#b48cff 50%,#f2c14e)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#263247 0%,transparent 60%),radial-gradient(900px 500px at 100% 0%,#3a2a1c 0%,transparent 55%),var(--bg);color:var(--text);font-family:"Noto Sans",system-ui,sans-serif}
-header{padding:72px 6vw 36px;max-width:1400px;margin:auto}
-h1{font-size:clamp(40px,6vw,76px);margin:0;letter-spacing:-1.5px;line-height:1}
-h1 em{font-style:normal;background:linear-gradient(90deg,#5aa9ff,#b48cff,#f2c14e);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--dim);font-size:20px;max-width:760px;margin:18px 0 26px}
-.stats{display:flex;gap:14px;flex-wrap:wrap}
-.stat{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:14px;padding:12px 18px}
-.stat b{display:block;font-size:28px} .stat span{color:var(--dim);font-size:13px}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:34px;padding:20px 6vw 80px;max-width:1400px;margin:auto}
-.card{background:var(--card);border:1px solid #ffffff12;border-radius:20px;padding:22px 22px 20px;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent)}
-.lang-py{--accent:var(--py)} .lang-cpp{--accent:var(--cpp)}
-.card:hover{transform:translateY(-6px);box-shadow:0 24px 50px #0008}
-.stack{position:relative;height:250px;margin:14px 18px 26px 0}
-.stack img{position:absolute;max-width:88%;max-height:225px;border-radius:8px;box-shadow:0 12px 30px #000a;transition:transform .35s,z-index 0s .17s}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans",Inter,system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1240px;margin:auto;padding:0 5vw}
+em.g{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* hero */
+.hero{position:relative;padding:90px 0 70px;text-align:center;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-200px -20vw 0;z-index:-1;background:radial-gradient(700px 420px at 25% 20%,#2b3d63aa,transparent 70%),radial-gradient(620px 400px at 78% 10%,#4a2f63aa,transparent 70%),radial-gradient(500px 300px at 60% 85%,#5a431c66,transparent 70%)}
+.pill{display:inline-block;font-size:13px;letter-spacing:.4px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#ffffff0a;color:var(--dim)}
+h1{font-size:clamp(44px,8vw,104px);line-height:.98;letter-spacing:-3px;margin:26px 0 0;font-weight:800}
+.lead{font-size:clamp(18px,2vw,22px);color:#c9d1dd;max-width:820px;margin:28px auto 0}
+.lead2{color:var(--dim);font-size:17px;max-width:700px;margin:14px auto 0}
+.by{margin-top:22px;color:var(--dim);font-size:15px} .by b{color:var(--text)}
+.dock{display:inline-flex;gap:10px;margin:46px auto 0;padding:12px 16px;border-radius:24px;background:#ffffff0c;border:1px solid var(--line);backdrop-filter:blur(8px);flex-wrap:wrap;justify-content:center}
+.dock a{position:relative;display:block;width:54px;height:54px;transition:transform .2s}
+.dock a img{width:100%;height:100%}
+.dock a:hover{transform:translateY(-10px) scale(1.25)}
+.dock a span{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;background:#000c;padding:3px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+.dock a:hover span{opacity:1}
+.stats{display:flex;justify-content:center;gap:56px;flex-wrap:wrap;margin-top:56px}
+.stats div{text-align:center} .stats b{display:block;font-size:40px;font-weight:800;letter-spacing:-1px} .stats span{color:var(--dim);font-size:14px}
+
+/* sections */
+section{padding:70px 0}
+.kicker{font-size:13px;text-transform:uppercase;letter-spacing:2.5px;color:var(--dim);margin:0}
+h2{font-size:clamp(32px,4.2vw,54px);letter-spacing:-1.5px;line-height:1.05;margin:10px 0 14px;font-weight:800}
+.intro{color:var(--dim);font-size:18px;max-width:720px;margin:0 0 44px}
+.name{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+.name img{width:40px;height:40px}
+h3{font-size:clamp(24px,2.6vw,34px);line-height:1.15;letter-spacing:-.6px;margin:14px 0 12px}
+p.copy{color:#c5ccd7;margin:0 0 16px;font-size:16.5px}
+ul.facts{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+ul.facts li{position:relative;padding-left:26px;color:#d7dde6;font-size:15px}
+ul.facts li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:3px;background:var(--accent,#5aa9ff);transform:rotate(45deg)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.b,.badges a{font-size:12.5px;padding:4px 11px;border-radius:999px;background:#ffffff10;color:var(--dim);text-decoration:none;border:1px solid var(--line)}
+.badges a{color:var(--text)} .badges a:hover{background:#ffffff24}
+.b.lang{color:#111;border:none;font-weight:700}
+.py .b.lang{background:var(--py)} .cpp .b.lang{background:var(--cpp)}
+.credit{font-size:12px;color:var(--dim);opacity:.8;margin:12px 0 0}
+
+/* screenshots */
+.stack{position:relative;height:var(--h,260px)}
+.stack img{position:absolute;max-width:86%;max-height:calc(var(--h,260px) - 24px);border-radius:10px;box-shadow:0 18px 45px #000b;cursor:zoom-in;transition:transform .4s,z-index 0s .2s}
 .stack .back{right:0;top:0;transform:rotate(2.5deg);z-index:1}
 .stack .front{left:0;bottom:0;z-index:2}
-.card:hover .back{z-index:3;transform:rotate(0) scale(1.03)}
-.card:hover .front{transform:rotate(-1.5deg)}
-.back-on-top .back{z-index:3}
-.back-on-top .front{z-index:2}
-.card:hover .back-on-top .back{z-index:1}
-.card:hover .back-on-top .front{z-index:3}
-.single{display:flex;justify-content:center} .single .front{position:static;max-height:240px}
-.placeholder{display:flex;align-items:center;justify-content:center;border-radius:14px;background:radial-gradient(circle at 50% 40%,#ffffff14,transparent 70%)}
-.placeholder img{position:static;width:150px;max-height:150px;box-shadow:none;filter:drop-shadow(0 14px 24px #000a)}
-.placeholder span,.letter{display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#5aa9ff,#b48cff);border-radius:22%}
-.placeholder span{width:140px;height:140px;font-size:72px}
-.head{display:flex;gap:14px;align-items:flex-start}
-.icon{width:52px;height:52px;flex:none} .letter{font-size:26px}
-h2{margin:2px 0 4px;font-size:22px} .head p{margin:0;color:var(--dim);line-height:1.45}
-.head p.credit{font-size:11.5px;margin-top:6px;opacity:.75} .credit a{color:inherit}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.b,.badges a{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#ffffff10;color:var(--dim);text-decoration:none;border:1px solid #ffffff14}
-.badges a{color:var(--text)} .badges a:hover{background:#ffffff22}
-.b.lang{color:#111;background:var(--accent);border:none;font-weight:600}
-footer{color:var(--dim);text-align:center;padding:0 0 50px;font-size:13px}
-.stack:not(.placeholder) img{cursor:zoom-in}
+.stack:hover .back{z-index:3;transform:rotate(0) scale(1.02)}
+.stack:hover .front{transform:rotate(-1.5deg)}
+.back-on-top .back{z-index:3} .back-on-top .front{z-index:2}
+.stack.back-on-top:hover .back{z-index:1;transform:rotate(2.5deg)} .stack.back-on-top:hover .front{z-index:3;transform:rotate(0) scale(1.02)}
+.stack.single img{position:static;display:block;margin:auto;max-width:100%}
+
+/* the big two */
+.feature{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:center;padding:40px 0}
+.feature.flip{grid-template-columns:1.3fr 1fr} .feature.flip .text{order:2}
+.feature .stack{--h:470px}
+.feature h3{font-size:clamp(28px,3.4vw,44px)}
+.glow{position:relative;isolation:isolate} .glow::before{content:"";position:absolute;inset:8% 4%;background:var(--accent);filter:blur(90px);opacity:.22;z-index:-1}
+.mail{--accent:#6f8dff} .vault{--accent:#3fd0a0}
+
+/* cards */
+.card{position:relative;background:linear-gradient(180deg,#1a2029,#141920);border:1px solid var(--line);border-radius:22px;padding:24px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 60px #000a}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--accent)}
+.card .stack{margin:6px 12px 26px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+
+/* the pair */
+.duo{position:relative}
+.link{position:absolute;left:50%;top:180px;transform:translate(-50%,-50%);z-index:5;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--grad);color:#111;font-size:26px;font-weight:800;box-shadow:0 0 0 8px var(--bg),0 10px 30px #000a}
+.thumbs{--accent:#f2994e} .viewer{--accent:#e0b44a}
+
+/* small and right */
+.mini{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:center}
+.card .mini .stack{--h:220px;margin:0} .mini h3{font-size:clamp(22px,2vw,27px)}
+.calc{--accent:#8fa3c0} .denon{--accent:#c0566a}
+.compare{--accent:#5aa9ff} .rename{--accent:#b48cff} .ipscan{--accent:#38c6d9} .ftp{--accent:#58c46b}
+
+/* closing */
+.closing{text-align:center;padding:90px 0 60px}
+.closing h2{font-size:clamp(40px,6vw,76px)}
+.closing p{color:#c5ccd7;font-size:18px;max-width:700px;margin:0 auto 30px}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;background:var(--grad);color:#111;font-weight:700;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:scale(1.05)}
+footer{color:var(--dim);text-align:center;padding:30px 0 50px;font-size:13px;border-top:1px solid var(--line)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .feature,.feature.flip,.grid2,.mini{grid-template-columns:1fr} .feature.flip .text{order:0}
+  .feature .stack{--h:330px} .link{display:none} .stats{gap:30px}
+}
+
 #zoom{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:#000d;cursor:zoom-out}
 #zoom.open{display:flex}
 #zoom img{max-width:96vw;max-height:96vh;border-radius:8px;box-shadow:0 20px 60px #000}
 </style></head><body>
-<header>
-<h1>The <em>Chrono</em> collection</h1>
-<p class="lead">Ten desktop apps, built from scratch in C++ and Python: each with one job, done properly. Native on Linux, many on Windows too, all free software under the AGPL.</p>
-<div class="stats">
-<div class="stat"><b>10</b><span>apps</span></div>
-<div class="stat"><b>6 + 4</b><span>C++ and Python</span></div>
-<div class="stat"><b>7</b><span>on Windows too</span></div>
-<div class="stat"><b>9</b><span>on GitHub</span></div>
-</div>
-</header>
-<main>
-<article class="card lang-py">
-  <div class="stack back-on-top"><img class="back" src="showcase/chrono-mail-light.png" alt="Chrono Mail, light"><img class="front" src="showcase/chrono-mail-dark.png" alt="Chrono Mail, dark"></div>
-  <div class="head"><img class="icon" src="showcase/chrono-mail-icon.svg" alt=""><div><h2>Chrono Mail</h2><p>Mail, calendar, tasks and contacts in one fast, encrypted desktop client.</p></div></div>
-  <div class="badges"><span class="b lang">Python</span><span class="b">Linux · Windows</span><span class="b">v5.1.676</span><a href="https://github.com/rob-vandenberg/chrono-mail">GitHub</a></div>
-</article>
-<article class="card lang-cpp">
-  <div class="stack back-on-top"><img class="back" src="showcase/chrono-vault-dark.png" alt="Chrono Vault, dark"><img class="front" src="showcase/chrono-vault-light.png" alt="Chrono Vault, light"></div>
-  <div class="head"><img class="icon" src="showcase/chrono-vault-icon.svg" alt=""><div><h2>Chrono Vault</h2><p>Your passwords, encrypted and synced, with a health check for every login.</p></div></div>
-  <div class="badges"><span class="b lang">C++</span><span class="b">Linux · Windows</span><span class="b">v1.2.147</span><a href="https://github.com/rob-vandenberg/chrono-vault">GitHub</a></div>
-</article>
-<article class="card lang-py">
-  <div class="stack"><img class="back" src="showcase/chrono-thumbnails-light-settings.png" alt="Chrono Thumbnails, light"><img class="front" src="showcase/chrono-thumbnails-dark.png" alt="Chrono Thumbnails, dark"></div>
-  <div class="head"><img class="icon" src="showcase/chrono-thumbnails-icon.svg" alt=""><div><h2>Chrono Thumbnails</h2><p>Contact sheets of thumbnails from whole folders of videos, many at the same time.</p></div></div>
-  <div class="badges"><span class="b lang">Python</span><span class="b">Linux · Windows</span><span class="b">v1.1.84</span><span class="b dim">private</span></div>
-</article>
-<article class="card lang-cpp">
-  <div class="stack"><img class="back" src="showcase/chrono-viewer-light.png" alt="Chrono Viewer, light"><img class="front" src="showcase/chrono-viewer-dark.png" alt="Chrono Viewer, dark"></div>
-  <div class="head"><img class="icon" src="showcase/chrono-viewer-icon.svg" alt=""><div><h2>Chrono Viewer</h2><p>A picture viewer that opens instantly and gets out of the way.</p><p class="credit">Film in the screenshot: <a href="https://studio.blender.org/projects/big-buck-bunny/">Big Buck Bunny</a> © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p></div></div>
-  <div class="badges"><span class="b lang">C++</span><span class="b">Linux · Windows</span><span class="b">v1.2.71</span><a href="https://github.com/rob-vandenberg/chrono-viewer">GitHub</a></div>
-</article>
-<article class="card lang-cpp">
-  <div class="stack"><img class="back" src="showcase/chrono-compare-light.png" alt="Chrono Compare, light"><img class="front" src="showcase/chrono-compare-dark.png" alt="Chrono Compare, dark"></div>
-  <div class="head"><img class="icon" src="showcase/chrono-compare-icon.svg" alt=""><div><h2>Chrono Compare</h2><p>Compare and merge files and folders side by side, every difference in colour.</p></div></div>
-  <div class="badges"><span class="b lang">C++</span><span class="b">Linux</span><span class="b">v0.4.50</span><a href="https://github.com/rob-vandenberg/chrono-compare">GitHub</a></div>
-</article>
-<article class="card lang-cpp">
-  <div class="stack back-on-top"><img class="back" src="showcase/chrono-rename-light.png" alt="Chrono Rename, light"><img class="front" src="showcase/chrono-rename-dark.png" alt="Chrono Rename, dark"></div>
-  <div class="head"><img class="icon" src="showcase/chrono-rename-icon.svg" alt=""><div><h2>Chrono Rename</h2><p>Rename hundreds of files at once, with a live preview before anything changes.</p></div></div>
-  <div class="badges"><span class="b lang">C++</span><span class="b">Linux</span><span class="b">v0.1.32</span><a href="https://github.com/rob-vandenberg/chrono-rename">GitHub</a></div>
-</article>
-<article class="card lang-cpp">
-  <div class="stack"><img class="back" src="showcase/chrono-ip-scanner-light.png" alt="Chrono IP Scanner, light"><img class="front" src="showcase/chrono-ip-scanner-dark.png" alt="Chrono IP Scanner, dark"></div>
-  <div class="head"><img class="icon" src="showcase/chrono-ip-scanner-icon.svg" alt=""><div><h2>Chrono IP Scanner</h2><p>See every device on your network: name, address, maker, in seconds.</p></div></div>
-  <div class="badges"><span class="b lang">C++</span><span class="b">Linux · Windows</span><span class="b">v1.4.128</span><a href="https://github.com/rob-vandenberg/chrono-ip-scanner">GitHub</a></div>
-</article>
-<article class="card lang-py">
-  <div class="stack"><img class="back" src="showcase/chrono-ftp-light.png" alt="Chrono FTP, light"><img class="front" src="showcase/chrono-ftp-dark.png" alt="Chrono FTP, dark"></div>
-  <div class="head"><img class="icon" src="showcase/chrono-ftp-icon.svg" alt=""><div><h2>Chrono FTP</h2><p>Two-pane FTP and SFTP transfers with queue, sync and saved connections.</p></div></div>
-  <div class="badges"><span class="b lang">Python</span><span class="b">Linux · Windows</span><span class="b">v0.0.64</span><a href="https://github.com/rob-vandenberg/chrono-ftp">GitHub</a></div>
-</article>
-<article class="card lang-cpp">
-  <div class="stack single"><img class="front" src="showcase/chrono-calc-light.png" alt="Chrono Calc"></div>
-  <div class="head"><img class="icon" src="showcase/chrono-calc-icon.svg" alt=""><div><h2>Chrono Calc</h2><p>The classic desktop calculator, exact to the last digit: standard, scientific, programmer and statistics.</p></div></div>
-  <div class="badges"><span class="b lang">C++</span><span class="b">Linux</span><span class="b">v1.1.19</span><a href="https://github.com/rob-vandenberg/chrono-calc">GitHub</a></div>
-</article>
-<article class="card lang-py">
-  <div class="stack"><img class="back" src="showcase/denon-remote-light.png" alt="Denon Remote, light"><img class="front" src="showcase/denon-remote-dark.png" alt="Denon Remote, dark"></div>
-  <div class="head"><img class="icon" src="showcase/denon-remote-icon.svg" alt=""><div><h2>Denon Remote</h2><p>Your Denon receiver on your desktop: volume, inputs and power from the tray.</p></div></div>
-  <div class="badges"><span class="b lang">Python</span><span class="b">Linux · Windows</span><span class="b">v1.0.43</span><a href="https://github.com/rob-vandenberg/denon-remote">GitHub</a></div>
-</article>
-</main>
-<footer>Hover a card to bring the light theme to the front. Updated on 8 December 2026.</footer>
+
+<header class="hero"><div class="wrap">
+  <span class="pill">Free and open source · Linux, and seven for Windows too</span>
+  <h1>Leaving Windows?<br><em class="g">Bring your tools.</em></h1>
+  <p class="lead">Ten desktop apps for the everyday jobs that keep people on Windows: mail, passwords, pictures, files, networks. Each one built from scratch for Linux, familiar from the first click, and most of them do more than the program you're used to.</p>
+  <p class="lead2">Seven of them run on Windows as well. Start with them today, and on the day you switch, nothing changes.</p>
+  <p class="by">Designed and built by <b>Rob Vandenberg</b></p>
+  <nav class="dock" aria-label="The apps">
+    <a href="#mail"><img src="showcase/chrono-mail-icon.svg" alt="Chrono Mail"><span>Chrono Mail</span></a>
+    <a href="#vault"><img src="showcase/chrono-vault-icon.svg" alt="Chrono Vault"><span>Chrono Vault</span></a>
+    <a href="#thumbnails"><img src="showcase/chrono-thumbnails-icon.svg" alt="Chrono Thumbnails"><span>Chrono Thumbnails</span></a>
+    <a href="#viewer"><img src="showcase/chrono-viewer-icon.svg" alt="Chrono Viewer"><span>Chrono Viewer</span></a>
+    <a href="#compare"><img src="showcase/chrono-compare-icon.svg" alt="Chrono Compare"><span>Chrono Compare</span></a>
+    <a href="#rename"><img src="showcase/chrono-rename-icon.svg" alt="Chrono Rename"><span>Chrono Rename</span></a>
+    <a href="#ip-scanner"><img src="showcase/chrono-ip-scanner-icon.svg" alt="Chrono IP Scanner"><span>Chrono IP Scanner</span></a>
+    <a href="#ftp"><img src="showcase/chrono-ftp-icon.svg" alt="Chrono FTP"><span>Chrono FTP</span></a>
+    <a href="#calc"><img src="showcase/chrono-calc-icon.svg" alt="Chrono Calc"><span>Chrono Calc</span></a>
+    <a href="#denon"><img src="showcase/denon-remote-icon.svg" alt="Denon Remote"><span>Denon Remote</span></a>
+  </nav>
+  <div class="stats">
+    <div><b>10</b><span>apps</span></div>
+    <div><b>1,390</b><span>versions built</span></div>
+    <div><b>C++ &amp; Python</b><span>native, no web shells</span></div>
+    <div><b>€0</b><span>free software, AGPL-3.0</span></div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <p class="kicker reveal">The big two</p>
+  <h2 class="reveal">Where your life is kept.</h2>
+  <p class="intro reveal">Your mail and your passwords: the two things you can never afford to lose, and the hardest to leave behind.</p>
+
+  <div class="feature mail py reveal" id="mail">
+    <div class="text">
+      <div class="name"><img src="showcase/chrono-mail-icon.svg" alt="">Chrono Mail</div>
+      <h3>Every message on your own disk, locked.</h3>
+      <p class="copy">Mail, calendar, contacts and tasks in one window, for POP3, IMAP and Gmail. Everything is stored encrypted on your computer, and it stays quick with hundreds of thousands of messages.</p>
+      <ul class="facts">
+        <li>Ctrl+Z undoes what you did to your mail</li>
+        <li>Take a message back in the first seconds after sending</li>
+        <li>Works offline, and sends the moment you're back</li>
+        <li>Send later, or again and again on a schedule</li>
+        <li>Brings your mail, contacts and calendar over from your old program</li>
+      </ul>
+      <div class="badges"><span class="b lang">Python</span><span class="b">Linux · Windows</span><span class="b">v5.1.679</span><a href="https://github.com/rob-vandenberg/chrono-mail">GitHub</a></div>
+    </div>
+    <div class="glow"><div class="stack back-on-top"><img class="back" src="showcase/chrono-mail-light.png" alt="Chrono Mail, light theme"><img class="front" src="showcase/chrono-mail-dark.png" alt="Chrono Mail, dark theme"></div></div>
+  </div>
+
+  <div class="feature flip vault cpp reveal" id="vault">
+    <div class="text">
+      <div class="name"><img src="showcase/chrono-vault-icon.svg" alt="">Chrono Vault</div>
+      <h3>Your passwords. Your storage. No one else's server.</h3>
+      <p class="copy">The vault lives where you decide: your own disk, a network share, a WebDAV server or Google Drive. Chrono Vault has no server of its own, and only ever sends your vault, encrypted, to the place you chose.</p>
+      <ul class="facts">
+        <li>Changed on two computers? The changes are merged</li>
+        <li>Finds weak, reused and leaked passwords</li>
+        <li>One-time codes built in</li>
+        <li>Imports the exports of other password managers</li>
+      </ul>
+      <div class="badges"><span class="b lang">C++</span><span class="b">Linux · Windows</span><span class="b">v1.2.147</span><a href="https://github.com/rob-vandenberg/chrono-vault">GitHub</a></div>
+    </div>
+    <div class="glow"><div class="stack back-on-top"><img class="back" src="showcase/chrono-vault-dark.png" alt="Chrono Vault, dark theme"><img class="front" src="showcase/chrono-vault-light.png" alt="Chrono Vault, light theme"></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker reveal">Made for each other</p>
+  <h2 class="reveal">One makes the sheet. The other plays the scene.</h2>
+  <p class="intro reveal">Chrono Thumbnails hides the film's name and the moment of every frame inside the picture it makes. Chrono Viewer reads it back: double-click a frame, and your video player starts right there.</p>
+  <div class="grid2 duo">
+    <span class="link" aria-hidden="true">▶</span>
+    <article class="card thumbs py reveal" id="thumbnails">
+      <div class="stack"><img class="back" src="showcase/chrono-thumbnails-light-settings.png" alt="Chrono Thumbnails, its settings"><img class="front" src="showcase/chrono-thumbnails-dark.png" alt="Chrono Thumbnails, working through a folder"></div>
+      <div class="name"><img src="showcase/chrono-thumbnails-icon.svg" alt="">Chrono Thumbnails</div>
+      <h3>A whole folder of films, each in one picture.</h3>
+      <p class="copy">Add your videos, press Start, and every film gets a sheet of frames with the time on each. You don't count rows: it works out the grid per film, from its length and shape, several films at a time.</p>
+      <ul class="facts">
+        <li>Thirty ready-made mosaics, or draw your own</li>
+        <li>Phone videos stand upright, whatever the file says</li>
+        <li>One broken file never stops the run</li>
+      </ul>
+      <div class="badges"><span class="b lang">Python</span><span class="b">Linux · Windows</span><span class="b">v3.0.140</span><a href="https://github.com/rob-vandenberg/chrono-thumbnails">GitHub</a></div>
+    </article>
+    <article class="card viewer cpp reveal" id="viewer">
+      <div class="stack"><img class="back" src="showcase/chrono-viewer-light.png" alt="Chrono Viewer, a folder as thumbnails"><img class="front" src="showcase/chrono-viewer-dark.png" alt="Chrono Viewer, a thumbnail sheet of a film"></div>
+      <div class="name"><img src="showcase/chrono-viewer-icon.svg" alt="">Chrono Viewer</div>
+      <h3>Opens what other viewers refuse.</h3>
+      <p class="copy">JPEG to JPEG XL, HEIF and AVIF, and the files of Photoshop, GIMP and Krita too. Quick through a whole folder, zoom from 1% to 1600%, and slideshows with twelve transitions.</p>
+      <ul class="facts">
+        <li>Double-click a frame on a sheet: the film plays from there</li>
+        <li>Turns a JPEG without losing quality</li>
+        <li>Every command on the key you want</li>
+      </ul>
+      <div class="badges"><span class="b lang">C++</span><span class="b">Linux · Windows</span><span class="b">v1.2.73</span><a href="https://github.com/rob-vandenberg/chrono-viewer">GitHub</a></div>
+      <p class="credit">Film in the screenshot: <a href="https://studio.blender.org/projects/big-buck-bunny/">Big Buck Bunny</a> © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+    </article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker reveal">The workhorses</p>
+  <h2 class="reveal">The jobs you do every week.</h2>
+  <p class="intro reveal">Files to compare, names to fix, a network to look into, a server to update. Four tools that do it properly, and show you what they will do before they do it.</p>
+  <div class="grid2">
+    <article class="card compare cpp reveal" id="compare">
+      <div class="stack"><img class="back" src="showcase/chrono-compare-light.png" alt="Chrono Compare, light theme"><img class="front" src="showcase/chrono-compare-dark.png" alt="Chrono Compare, dark theme"></div>
+      <div class="name"><img src="showcase/chrono-compare-icon.svg" alt="">Chrono Compare</div>
+      <h3>Spot every difference. In anything.</h3>
+      <p class="copy">Folders, text, spreadsheets, pictures, music tags and raw bytes, side by side and coloured by what changed. Then copy, merge or sync until both sides are right.</p>
+      <ul class="facts">
+        <li>Zip, 7z, tar and iso open like ordinary folders</li>
+        <li>Compares over SFTP, WebDAV, S3 and more</li>
+        <li>Right-click two files in your file manager: compared</li>
+      </ul>
+      <div class="badges"><span class="b lang">C++</span><span class="b">Linux</span><span class="b">v0.4.50</span><a href="https://github.com/rob-vandenberg/chrono-compare">GitHub</a></div>
+    </article>
+    <article class="card rename cpp reveal" id="rename">
+      <div class="stack back-on-top"><img class="back" src="showcase/chrono-rename-light.png" alt="Chrono Rename, light theme"><img class="front" src="showcase/chrono-rename-dark.png" alt="Chrono Rename, dark theme"></div>
+      <div class="name"><img src="showcase/chrono-rename-icon.svg" alt="">Chrono Rename</div>
+      <h3>See every new name before one file moves.</h3>
+      <p class="copy">47 actions in 10 categories, chained into steps: replace text, number the files, add the date the photo was taken, all in one batch. A clash shows up in the preview, not afterwards.</p>
+      <ul class="facts">
+        <li>Names from music tags and photo data</li>
+        <li>Regular expressions when you need them</li>
+        <li>Never overwrites an existing file</li>
+      </ul>
+      <div class="badges"><span class="b lang">C++</span><span class="b">Linux</span><span class="b">v0.1.32</span><a href="https://github.com/rob-vandenberg/chrono-rename">GitHub</a></div>
+    </article>
+    <article class="card ipscan cpp reveal" id="ip-scanner">
+      <div class="stack"><img class="back" src="showcase/chrono-ip-scanner-light.png" alt="Chrono IP Scanner, light theme"><img class="front" src="showcase/chrono-ip-scanner-dark.png" alt="Chrono IP Scanner, dark theme"></div>
+      <div class="name"><img src="showcase/chrono-ip-scanner-icon.svg" alt="">Chrono IP Scanner</div>
+      <h3>Every device on your network, and what it runs.</h3>
+      <p class="copy">Name, address, maker and MAC address in seconds. Then the part others skip: it talks to every open port and recognizes the program behind it, down to the exact version of a VMware ESXi host.</p>
+      <ul class="facts">
+        <li>Wake a computer up, or shut a Windows PC down</li>
+        <li>Shared folders open straight in your file manager</li>
+        <li>In 13 languages</li>
+      </ul>
+      <div class="badges"><span class="b lang">C++</span><span class="b">Linux · Windows</span><span class="b">v1.4.129</span><a href="https://github.com/rob-vandenberg/chrono-ip-scanner">GitHub</a></div>
+    </article>
+    <article class="card ftp py reveal" id="ftp">
+      <div class="stack"><img class="back" src="showcase/chrono-ftp-light.png" alt="Chrono FTP, light theme"><img class="front" src="showcase/chrono-ftp-dark.png" alt="Chrono FTP, dark theme"></div>
+      <div class="name"><img src="showcase/chrono-ftp-icon.svg" alt="">Chrono FTP</div>
+      <h3>Always know which server you're touching.</h3>
+      <p class="copy">Your computer on the left, the server on the right, and every connection in a colour of its own, on its tab and on its side of the window. SFTP and FTP, with rsync where that's faster.</p>
+      <ul class="facts">
+        <li>A queue you steer: pause, retry, limit the speed of one item</li>
+        <li>Synchronize, with the full list before anything happens</li>
+        <li>Edit a file on the server in your own editor</li>
+      </ul>
+      <div class="badges"><span class="b lang">Python</span><span class="b">Linux · Windows</span><span class="b">v1.0.71</span><a href="https://github.com/rob-vandenberg/chrono-ftp">GitHub</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker reveal">Small, and exactly right</p>
+  <h2 class="reveal">The little things you'd miss every day.</h2>
+  <div class="grid2" style="margin-top:34px">
+    <article class="card calc cpp reveal" id="calc">
+      <div class="mini">
+        <div class="stack single"><img src="showcase/chrono-calc-light.png" alt="Chrono Calc"></div>
+        <div>
+          <div class="name"><img src="showcase/chrono-calc-icon.svg" alt="">Chrono Calc</div>
+          <h3>The calculator you know by heart.</h3>
+          <p class="copy">Same buttons, same keys, same results: Standard, Scientific, Programmer and Statistics, with units, dates and worksheets. Exact with numbers of any size.</p>
+          <div class="badges"><span class="b lang">C++</span><span class="b">Linux</span><span class="b">v1.1.21</span><a href="https://github.com/rob-vandenberg/chrono-calc">GitHub</a></div>
+        </div>
+      </div>
+    </article>
+    <article class="card denon py reveal" id="denon">
+      <div class="mini">
+        <div class="stack"><img class="back" src="showcase/denon-remote-light.png" alt="Denon Remote, light theme"><img class="front" src="showcase/denon-remote-dark.png" alt="Denon Remote, dark theme"></div>
+        <div>
+          <div class="name"><img src="showcase/denon-remote-icon.svg" alt="">Denon Remote</div>
+          <h3>Your receiver, one click from the tray.</h3>
+          <p class="copy">Power, volume, inputs, sound modes and zones over your network. It finds the receiver by itself and shows its own input names: nothing to type.</p>
+          <div class="badges"><span class="b lang">Python</span><span class="b">Linux · Windows</span><span class="b">v1.0.48</span><a href="https://github.com/rob-vandenberg/denon-remote">GitHub</a></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="closing"><div class="wrap">
+  <h2 class="reveal">Free. Open. <em class="g">Yours.</em></h2>
+  <p class="reveal">Every app is free software under the AGPL-3.0. The source is on GitHub, and the packages for Linux and Windows are on each app's release page. If one of them makes your switch easier, that is exactly what it was built for.</p>
+  <a class="btn reveal" href="https://github.com/rob-vandenberg">All projects on GitHub</a>
+</div></section>
+
+<footer>Designed and built by Rob Vandenberg · Click any screenshot to see it full size · Updated on 9 December 2026</footer>
+
 <div id="zoom"><img alt=""></div>
 <script>
 const zoom=document.getElementById('zoom'),big=zoom.querySelector('img');
-document.querySelectorAll('.stack:not(.placeholder) img').forEach(i=>i.addEventListener('click',()=>{big.src=i.src;big.alt=i.alt;zoom.classList.add('open')}));
+document.querySelectorAll('.stack img').forEach(i=>i.addEventListener('click',()=>{big.src=i.src;big.alt=i.alt;zoom.classList.add('open')}));
 zoom.addEventListener('click',()=>zoom.classList.remove('open'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')zoom.classList.remove('open')});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>seen.observe(el));
 </script>
 </body></html>
