@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Chrono collection: the tools you'd miss on Linux</title>
-<meta name="description" content="Ten free desktop apps for Linux, many for Windows too: mail, passwords, pictures, files and networks, built from scratch by Rob Vandenberg.">
+<meta name="description" content="Eleven free desktop apps for Linux, many for Windows too: mail, passwords, pictures, files, disks and networks, built from scratch by Rob Vandenberg.">
 <style>
 :root{--bg:#0c0f14;--line:#ffffff14;--text:#eef1f6;--dim:#9ba5b4;--py:#f2c14e;--cpp:#5aa9ff;--grad:linear-gradient(90deg,#5aa9ff,#b48cff 50%,#f2c14e)}
 *{box-sizing:border-box}
@@ -82,7 +82,8 @@ ul.facts li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;he
 .mini{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:center}
 .card .mini .stack{--h:220px;margin:0} .mini h3{font-size:clamp(22px,2vw,27px)}
 .calc{--accent:#8fa3c0} .denon{--accent:#c0566a}
-.compare{--accent:#5aa9ff} .rename{--accent:#b48cff} .ipscan{--accent:#38c6d9} .ftp{--accent:#58c46b}
+.compare{--accent:#5aa9ff} .rename{--accent:#b48cff} .ipscan{--accent:#38c6d9} .ftp{--accent:#58c46b} .diskmap{--accent:#ff9f1a}
+.card.wide{grid-column:1/-1} .card.wide .mini{grid-template-columns:1.25fr 1fr;gap:40px} .card.wide .mini .stack{--h:400px}
 
 /* closing */
 .closing{text-align:center;padding:90px 0 60px}
@@ -100,6 +101,7 @@ footer{color:var(--dim);text-align:center;padding:30px 0 50px;font-size:13px;bor
 @media (max-width:900px){
   .feature,.feature.flip,.grid2,.mini{grid-template-columns:1fr} .feature.flip .text{order:0}
   .feature .stack{--h:330px} .link{display:none} .stats{gap:30px}
+  .card.wide .mini{grid-template-columns:1fr} .card.wide .mini .stack{--h:260px}
 }
 
 #zoom{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:#000d;cursor:zoom-out}
@@ -110,7 +112,7 @@ footer{color:var(--dim);text-align:center;padding:30px 0 50px;font-size:13px;bor
 <header class="hero"><div class="wrap">
   <span class="pill">Free and open source · Linux, and seven for Windows too</span>
   <h1>Leaving Windows?<br>Switching to Linux?<br><em class="g">Bring your tools.</em></h1>
-  <p class="lead">Ten desktop apps for the everyday jobs that keep people on Windows: mail, passwords, pictures, files, networks. Each one built from scratch for Linux, familiar from the first click, and most of them do more than the program you're used to.</p>
+  <p class="lead">Eleven desktop apps for the everyday jobs that keep people on Windows: mail, passwords, pictures, files, disks, networks. Each one built from scratch for Linux, familiar from the first click, and most of them do more than the program you're used to.</p>
   <p class="lead2">Seven of them run on Windows as well. Start with them today, and on the day you switch, nothing changes.</p>
   <p class="by">Designed and built by <b>Rob Vandenberg</b></p>
   <nav class="dock" aria-label="The apps">
@@ -122,11 +124,12 @@ footer{color:var(--dim);text-align:center;padding:30px 0 50px;font-size:13px;bor
     <a href="#rename"><img src="showcase/chrono-rename-icon.svg" alt="Chrono Rename"><span>Chrono Rename</span></a>
     <a href="#ip-scanner"><img src="showcase/chrono-ip-scanner-icon.svg" alt="Chrono IP Scanner"><span>Chrono IP Scanner</span></a>
     <a href="#ftp"><img src="showcase/chrono-ftp-icon.svg" alt="Chrono FTP"><span>Chrono FTP</span></a>
+    <a href="#disk-map"><img src="showcase/chrono-disk-map-icon.svg" alt="Chrono Disk Map"><span>Chrono Disk Map</span></a>
     <a href="#calc"><img src="showcase/chrono-calc-icon.svg" alt="Chrono Calc"><span>Chrono Calc</span></a>
     <a href="#denon"><img src="showcase/denon-remote-icon.svg" alt="Denon Remote"><span>Denon Remote</span></a>
   </nav>
   <div class="stats">
-    <div><b>10</b><span>familiar apps</span></div>
+    <div><b>11</b><span>familiar apps</span></div>
     <div><b>1,390</b><span>versions built</span></div>
     <div><b>C++ &amp; Python</b><span>fully open source</span></div>
     <div><b>Free</b><span>for everyone, AGPL-3.0</span></div>
@@ -207,9 +210,9 @@ footer{color:var(--dim);text-align:center;padding:30px 0 50px;font-size:13px;bor
 </div></section>
 
 <section><div class="wrap">
-  <p class="kicker reveal">Four everyday apps</p>
+  <p class="kicker reveal">Five everyday apps</p>
   <h2 class="reveal">The jobs you do every week.</h2>
-  <p class="intro reveal">Files to compare, names to fix, a network to look into, a server to update. Four tools that do it properly, and show you what they will do before they do it.</p>
+  <p class="intro reveal">Files to compare, names to fix, a network to look into, a server to update, a disk that's suddenly full. Five tools that do it properly, and show you what they will do before they do it.</p>
   <div class="grid2">
     <article class="card compare cpp reveal" id="compare">
       <div class="stack"><img class="back" src="showcase/chrono-compare-light.png" alt="Chrono Compare, light theme"><img class="front" src="showcase/chrono-compare-dark.png" alt="Chrono Compare, dark theme"></div>
@@ -261,6 +264,23 @@ footer{color:var(--dim);text-align:center;padding:30px 0 50px;font-size:13px;bor
       </ul>
       <div class="badges"><span class="b lang">Python</span><span class="b">Linux · Windows</span><span class="b">v1.0.71</span><a href="https://github.com/rob-vandenberg/chrono-ftp">GitHub</a></div>
     </article>
+    <article class="card diskmap wide cpp reveal" id="disk-map">
+      <div class="mini">
+        <div class="stack"><img class="back" src="showcase/chrono-disk-map-light.png" alt="Chrono Disk Map, light theme"><img class="front" src="showcase/chrono-disk-map-dark.png" alt="Chrono Disk Map, dark theme"></div>
+        <div>
+          <div class="name"><img src="showcase/chrono-disk-map-icon.svg" alt="">Chrono Disk Map</div>
+          <h3>See where the space on your disk goes.</h3>
+          <p class="copy">Scan a disk or a folder and see it as a map of nested blocks: the bigger the block, the more space it takes. What fills your disk stands out in seconds. The map grows while the scan runs, and the program stays usable the whole time.</p>
+          <ul class="facts">
+            <li>Double-click a folder to zoom in, then go back like in a file manager</li>
+            <li>Colour by file type, and see at once whether it's video, music or archives</li>
+            <li>Filter on what you're after, such as <code>*.iso</code> or <code>&gt;1gb</code></li>
+            <li>Files added or removed while it runs show up straight away</li>
+          </ul>
+          <div class="badges"><span class="b lang">C++</span><span class="b">Linux</span><span class="b">v1.0.46</span><a href="https://github.com/rob-vandenberg/chrono-disk-map">GitHub</a></div>
+        </div>
+      </div>
+    </article>
   </div>
 </div></section>
 
@@ -299,7 +319,7 @@ footer{color:var(--dim);text-align:center;padding:30px 0 50px;font-size:13px;bor
   <a class="btn reveal" href="https://github.com/rob-vandenberg">All projects on GitHub</a>
 </div></section>
 
-<footer>Designed and built by Rob Vandenberg · Click any screenshot to see it full size · Updated on 9 December 2026</footer>
+<footer>Designed and built by Rob Vandenberg · Click any screenshot to see it full size · Updated on 13 December 2026</footer>
 
 <div id="zoom"><img alt=""></div>
 <script>
