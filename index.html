@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Chrono collection: the tools you'd miss on Linux</title>
-<meta name="description" content="Eleven free desktop apps for Linux, many for Windows too: mail, passwords, pictures, files, disks and networks, built from scratch by Rob Vandenberg.">
+<meta name="description" content="Twelve free desktop apps for Linux, many for Windows too: mail, text, passwords, pictures, files, disks and networks, built from scratch by Rob Vandenberg.">
 <style>
 :root{--bg:#0c0f14;--line:#ffffff14;--text:#eef1f6;--dim:#9ba5b4;--py:#f2c14e;--cpp:#5aa9ff;--grad:linear-gradient(90deg,#5aa9ff,#b48cff 50%,#f2c14e)}
 *{box-sizing:border-box}
@@ -64,7 +64,7 @@ ul.facts li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;he
 .feature .stack{--h:470px}
 .feature h3{font-size:clamp(28px,3.4vw,44px)}
 .glow{position:relative;isolation:isolate} .glow::before{content:"";position:absolute;inset:8% 4%;background:var(--accent);filter:blur(90px);opacity:.22;z-index:-1}
-.mail{--accent:#6f8dff} .vault{--accent:#3fd0a0}
+.mail{--accent:#6f8dff} .editor{--accent:#4a8fe0} .vault{--accent:#3fd0a0}
 
 /* cards */
 .card{position:relative;background:linear-gradient(180deg,#1a2029,#141920);border:1px solid var(--line);border-radius:22px;padding:24px;overflow:hidden;transition:transform .3s,box-shadow .3s}
@@ -112,11 +112,12 @@ footer{color:var(--dim);text-align:center;padding:30px 0 50px;font-size:13px;bor
 <header class="hero"><div class="wrap">
   <span class="pill">Free and open source · Linux, and seven for Windows too</span>
   <h1>Leaving Windows?<br>Switching to Linux?<br><em class="g">Bring your tools.</em></h1>
-  <p class="lead">Eleven desktop apps for the everyday jobs that keep people on Windows: mail, passwords, pictures, files, disks, networks. Each one built from scratch for Linux, familiar from the first click, and most of them do more than the program you're used to.</p>
+  <p class="lead">Twelve desktop apps for the everyday jobs that keep people on Windows: mail, text, passwords, pictures, files, disks, networks. Each one built from scratch for Linux, familiar from the first click, and most of them do more than the program you're used to.</p>
   <p class="lead2">Seven of them run on Windows as well. Start with them today, and on the day you switch, nothing changes.</p>
   <p class="by">Designed and built by <b>Rob Vandenberg</b></p>
   <nav class="dock" aria-label="The apps">
     <a href="#mail"><img src="showcase/chrono-mail-icon.svg" alt="Chrono Mail"><span>Chrono Mail</span></a>
+    <a href="#text"><img src="showcase/chrono-text-icon.svg" alt="Chrono Text"><span>Chrono Text</span></a>
     <a href="#vault"><img src="showcase/chrono-vault-icon.svg" alt="Chrono Vault"><span>Chrono Vault</span></a>
     <a href="#thumbnails"><img src="showcase/chrono-thumbnails-icon.svg" alt="Chrono Thumbnails"><span>Chrono Thumbnails</span></a>
     <a href="#viewer"><img src="showcase/chrono-viewer-icon.svg" alt="Chrono Viewer"><span>Chrono Viewer</span></a>
@@ -129,7 +130,7 @@ footer{color:var(--dim);text-align:center;padding:30px 0 50px;font-size:13px;bor
     <a href="#denon"><img src="showcase/denon-remote-icon.svg" alt="Denon Remote"><span>Denon Remote</span></a>
   </nav>
   <div class="stats">
-    <div><b>11</b><span>familiar apps</span></div>
+    <div><b>12</b><span>familiar apps</span></div>
     <div><b>1,390</b><span>versions built</span></div>
     <div><b>C++ &amp; Python</b><span>fully open source</span></div>
     <div><b>Free</b><span>for everyone, AGPL-3.0</span></div>
@@ -137,9 +138,9 @@ footer{color:var(--dim);text-align:center;padding:30px 0 50px;font-size:13px;bor
 </div></header>
 
 <section><div class="wrap">
-  <p class="kicker reveal">Two essential apps</p>
-  <h2 class="reveal">The two you can't do without.</h2>
-  <p class="intro reveal">Your mail and your passwords: the two things you can never afford to lose, and the hardest to leave behind.</p>
+  <p class="kicker reveal">Three essential apps</p>
+  <h2 class="reveal">The three you can't do without.</h2>
+  <p class="intro reveal">Your mail, your text editor and your passwords: the things you use every day, can never afford to lose, and find the hardest to leave behind.</p>
 
   <div class="feature mail py reveal" id="mail">
     <div class="text">
@@ -158,7 +159,23 @@ footer{color:var(--dim);text-align:center;padding:30px 0 50px;font-size:13px;bor
     <div class="glow"><div class="stack back-on-top"><img class="back" src="showcase/chrono-mail-light.png" alt="Chrono Mail, light theme"><img class="front" src="showcase/chrono-mail-dark.png" alt="Chrono Mail, dark theme"></div></div>
   </div>
 
-  <div class="feature flip vault cpp reveal" id="vault">
+  <div class="feature flip editor cpp reveal" id="text">
+    <div class="text">
+      <div class="name"><img src="showcase/chrono-text-icon.svg" alt="">Chrono Text</div>
+      <h3>The editor your fingers already know.</h3>
+      <p class="copy">The menus, the toolbar and the keys you have used for years, now on Linux. More than 90 languages in colour, tabs and two views side by side, and light and dark themes you change in its own Theme Editor. Bring your keyboard shortcuts and your themes along: it reads them as they are.</p>
+      <ul class="facts">
+        <li>Close it with unsaved changes: every tab is back at the next start</li>
+        <li>Column editing, macros, bookmarks and folding</li>
+        <li>Find and replace across a whole folder, safely</li>
+        <li>Opens files of more than 2 GB</li>
+      </ul>
+      <div class="badges"><span class="b lang">C++</span><span class="b">Linux</span><span class="b">v1.0.151</span><a href="https://github.com/rob-vandenberg/chrono-text">GitHub</a></div>
+    </div>
+    <div class="glow"><div class="stack back-on-top"><img class="back" src="showcase/chrono-text-light.png" alt="Chrono Text, light theme, with its settings"><img class="front" src="showcase/chrono-text-dark.png" alt="Chrono Text, dark theme, with its settings"></div></div>
+  </div>
+
+  <div class="feature vault cpp reveal" id="vault">
     <div class="text">
       <div class="name"><img src="showcase/chrono-vault-icon.svg" alt="">Chrono Vault</div>
       <h3>Your whole digital wallet, under one password.</h3>
@@ -319,7 +336,7 @@ footer{color:var(--dim);text-align:center;padding:30px 0 50px;font-size:13px;bor
   <a class="btn reveal" href="https://github.com/rob-vandenberg">All projects on GitHub</a>
 </div></section>
 
-<footer>Designed and built by Rob Vandenberg · Click any screenshot to see it full size · Updated on 13 December 2026</footer>
+<footer>Designed and built by Rob Vandenberg · Click any screenshot to see it full size · Updated on 19 December 2026</footer>
 
 <div id="zoom"><img alt=""></div>
 <script>
